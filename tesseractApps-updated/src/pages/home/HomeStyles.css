@@ -653,6 +653,120 @@
 }
 
 /* ══════════════════════════════════════════════════════════════════════════════
+   SECTION — VIDEO
+══════════════════════════════════════════════════════════════════════════════ */
+#hv4-video {
+  padding: 72px 0 88px;
+  background: #ffffff;
+}
+@media (max-width: 600px) { #hv4-video { padding: 48px 0 56px; } }
+
+.hv4-video-frame {
+  position: relative;
+  max-width: 1040px;
+  margin: 0 auto;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: var(--radius-3xl, 24px);
+  background: var(--color-secondary, #002a52);
+  box-shadow: var(--shadow-2xl, 0 24px 64px rgba(0, 42, 82, 0.2));
+}
+@media (max-width: 600px) { .hv4-video-frame { border-radius: var(--radius-xl, 16px); } }
+
+/* Three times the frame height: YouTube centres the picture exactly in the frame
+   and its title bar / suggestions fall outside the visible area. */
+.hv4-video-host {
+  position: absolute;
+  inset: -100% 0;
+}
+.hv4-video-host iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+.hv4-video-surface {
+  position: absolute;
+  inset: 0;
+  cursor: pointer;
+}
+.hv4-video-poster {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.hv4-video-btn {
+  --size: 48px;
+  position: absolute;
+  bottom: 20px;
+  display: grid;
+  place-items: center;
+  width: var(--size);
+  height: var(--size);
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  border-radius: 50%;
+  color: #ffffff;
+  background: rgba(0, 42, 82, 0.82);
+  cursor: pointer;
+  transition: background-color 0.18s ease;
+}
+.hv4-video-btn:hover { background: var(--color-primary, #0c78ba); }
+.hv4-video-btn:focus-visible {
+  outline: 3px solid #ffffff;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 2px var(--color-primary, #0c78ba);
+}
+.hv4-video-btn svg {
+  width: 42%;
+  height: 42%;
+}
+.hv4-video-btn--play { left: 20px; }
+.hv4-video-btn--mute { right: 20px; }
+@media (max-width: 600px) {
+  .hv4-video-btn { --size: 44px; bottom: 12px; }
+  .hv4-video-btn--play { left: 12px; }
+  .hv4-video-btn--mute { right: 12px; }
+}
+
+/* Before the first play and after the end, play is the large centred action. */
+.hv4-video-frame--idle .hv4-video-btn--play,
+.hv4-video-frame--loading .hv4-video-btn--play,
+.hv4-video-frame--ended .hv4-video-btn--play {
+  --size: clamp(64px, 9vw, 88px);
+  left: calc(50% - var(--size) / 2);
+  bottom: calc(50% - var(--size) / 2);
+  background: var(--color-primary, #0c78ba);
+}
+.hv4-video-frame--idle .hv4-video-btn--play:hover,
+.hv4-video-frame--ended .hv4-video-btn--play:hover {
+  background: var(--color-secondary, #002a52);
+}
+.hv4-video-frame--loading .hv4-video-btn--play { cursor: progress; }
+.hv4-video-frame--loading .hv4-video-btn--play svg {
+  animation: hv4-video-pulse 1s ease-in-out infinite alternate;
+}
+@keyframes hv4-video-pulse { to { opacity: 0.35; } }
+@media (prefers-reduced-motion: reduce) {
+  .hv4-video-frame--loading .hv4-video-btn--play svg { animation: none; opacity: 0.5; }
+}
+
+.hv4-video-error {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  margin: 0;
+  padding: 24px;
+  text-align: center;
+  color: #ffffff;
+  background: rgba(0, 42, 82, 0.88);
+}
+.hv4-video-error a { color: #ffffff; font-weight: 600; text-decoration: underline; }
+
+/* ══════════════════════════════════════════════════════════════════════════════
    SECTION 3 — OPERATIONAL FLOW
 ══════════════════════════════════════════════════════════════════════════════ */
 #hv4-flow {
