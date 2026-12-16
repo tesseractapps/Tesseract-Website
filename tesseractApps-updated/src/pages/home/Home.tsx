@@ -26,6 +26,7 @@ import { useSanityClientLogos } from "../../hooks/useSanityClientLogos";
 // ─── Isolated sub-components (Steps 1, 3, 4) ─────────────────────────────────
 import StatCounter from "./components/StatCounter";
 import HeroRotation from "./components/HeroRotation";
+import HomeVideo from "./components/HomeVideo";
 import ProcessFlow from "./components/ProcessFlow";
 import CapabilitiesSection from "./components/CapabilitiesSection";
 import BlogSection from "./components/BlogSection";
@@ -92,6 +93,9 @@ const IconChevronRight = memo(() => (
 IconChevronRight.displayName = "IconChevronRight";
 
 // ─── Static data (defined outside component — zero re-allocation per render) ──
+// YouTube link for the homepage video. The section is hidden while this is empty.
+const HOME_VIDEO_URL = "https://youtu.be/qr9ifz_prtw";
+
 const FLOW_STEPS = [
   {
     n: "01",
@@ -706,6 +710,9 @@ export default function Home() {
             </div>
           </section>
         )}
+
+        {/* ── Section: Video ──────────────────────────────────────────── */}
+        <HomeVideo url={HOME_VIDEO_URL} title="TesseractApps overview video" />
 
         {/* ── Section 3: Operational Flow ──────────────────────────────── */}
         <section
